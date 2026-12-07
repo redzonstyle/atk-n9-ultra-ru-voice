@@ -25,6 +25,7 @@ checked on real hardware.
 - [Что это даёт](#что-это-даёт--what-it-does)
 - [Как это устроено](#как-это-устроено--how-it-works)
 - [Состав репозитория](#состав-репозитория--repository-layout)
+- [Где взять файлы](#где-взять-файлы--where-to-get-the-files)
 - [Быстрый старт](#быстрый-старт--quick-start)
 - [Прошивка](#прошивка--flashing)
 - [Ограничения](#ограничения--caveats)
@@ -95,7 +96,27 @@ flowchart LR
 | `tools/previews.py` | декодировать подсказки в WAV для прослушивания |
 | `docs/FORMAT.md` | разбор формата по слоям, с экспериментами |
 | `docs/GUIDE.ru.md` | **полный гайд по-русски**: от Python до прошивки и отката |
+| `docs/GUIDE.md` | full guide in English |
 | `examples/voice_map_ru.json` | карта русских фраз |
+
+---
+
+## Где взять файлы / Where to get the files
+
+Репозиторий **не содержит** прошивок, утилиты обновления и кодеков — их нужно
+взять у производителей. Ниже — откуда именно.
+
+| Что нужно | Где взять |
+|---|---|
+| **Официальная прошивка гарнитуры** (`.ufw`) и **утилита обновления** | ATK: страница поддержки на [atk.store](https://www.atk.store), функция обновления в **ATK HUB**, либо документация ATK на Yuque — например [инструкция по смене языка озвучки N9](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). В пакете ATK обычно лежат: `.ufw` гарнитуры, `.ufw` донгла, `ATK-Firmware-Upgrade-Utility-*.exe` и README. |
+| **Кодеки JieLi** `msbc_encode.exe` / `msbc_decode.exe` | Публичное зеркало SDK на gitee: [silanwireless/fw-AC63_BT_SDK → `cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone/`](https://gitee.com/silanwireless/fw-AC63_BT_SDK/tree/master/cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone) |
+| **Полный тулчейн JieLi** (JLStudio, конфигураторы, кодеки) | Официальный пакетный менеджер JieLi: [pkgman.jieliapp.com/s/pkgmanoffline](http://pkgman.jieliapp.com/s/pkgmanoffline) |
+| **Готовая русская прошивка** | Здесь её нет: соберите сами из своей официальной `.ufw` — это 3 команды, см. «Быстрый старт». Так вы не нарушаете права ATK и точно получаете образ под свою модель. |
+
+**EN** — This repository ships **no firmware, no upgrade utility and no JieLi
+binaries**. Get the official `.ufw` + utility from ATK (support page, ATK HUB,
+or their Yuque docs), the mSBC codecs from a JieLi SDK mirror, and build the
+translated image yourself from your own firmware.
 
 ---
 
@@ -159,6 +180,7 @@ python tools/voice_pack.py \
 
 - 📘 [docs/GUIDE.ru.md](docs/GUIDE.ru.md) — полный гайд по-русски (14 разделов,
   таблица слотов, диагностика).
+- 📗 [docs/GUIDE.md](docs/GUIDE.md) — the same guide in English.
 - 🔬 [docs/FORMAT.md](docs/FORMAT.md) — формат по слоям: контейнер, шифры, JLFS,
   папка `tone`, CRC, и что не сработало.
 - 🧩 [examples/voice_map_ru.json](examples/voice_map_ru.json) — карта фраз.
