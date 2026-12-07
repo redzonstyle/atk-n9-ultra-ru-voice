@@ -23,6 +23,7 @@ official ATK upgrade utility accepts.
 | `tools/voice_pack.py` | text map → TTS → mSBC → repacked `.ufw` |
 | `tools/previews.py` | decode voice prompts to WAV for listening |
 | `docs/FORMAT.md` | the format, layer by layer, with the evidence |
+| `docs/GUIDE.ru.md` | **полный гайд по-русски**: от установки Python до прошивки и отката |
 | `examples/voice_map_ru.json` | the Russian phrase set used here |
 
 ## Quick start
