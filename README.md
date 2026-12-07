@@ -1,109 +1,183 @@
+![ATK N9 Ultra — Russian voice pack](docs/banner.png)
+
 # ATK Neptune N9 Ultra — Russian voice pack
+### Русская озвучка гарнитуры ATK Neptune N9 Ultra
 
-Tooling and field notes for unpacking, translating and repacking the voice
-prompts of a **JieLi JL701N** gaming headset (verified on the ATK Neptune N9
-Ultra, firmware package `ATK-N9-Ultra-headset-EN-voice-20251029.ufw`).
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Platform Windows](https://img.shields.io/badge/platform-Windows-0078D6.svg)](#)
+[![Verified on hardware](https://img.shields.io/badge/verified-ATK%20N9%20Ultra%20%C2%B7%20JL701N-success)](#)
 
-The headset ships 18 spoken prompts. This project replaces them with any
-language you like — the result is a valid, checksum-correct `.ufw` that the
-official ATK upgrade utility accepts.
+**EN** — Tooling and field notes for unpacking, translating and repacking the voice
+prompts of a **JieLi JL701N** gaming headset. Verified on the ATK Neptune N9 Ultra:
+18 spoken prompts, 14 of them replaced with a neural Russian voice, flashed and
+checked on real hardware.
 
-> **Status:** working on real hardware. 14 prompts translated to Russian with a
-> neural TTS voice, flashed, verified (power, connection, mode switching, mic,
-> USB audio). English prompts no longer audible.
+**RU** — Инструменты и разбор формата для распаковки, перевода и пересборки голосовых
+подсказок гарнитуры на чипе **JieLi JL701N**. Проверено на ATK Neptune N9 Ultra:
+18 подсказок, 14 заменены на русскую озвучку (нейроголос), прошито и проверено на
+реальном устройстве.
 
-## What's in the box
+---
 
-| Path | Purpose |
+## Содержание / Table of contents
+
+- [Что это даёт](#что-это-даёт--what-it-does)
+- [Как это устроено](#как-это-устроено--how-it-works)
+- [Состав репозитория](#состав-репозитория--repository-layout)
+- [Быстрый старт](#быстрый-старт--quick-start)
+- [Прошивка](#прошивка--flashing)
+- [Ограничения](#ограничения--caveats)
+- [Документация](#документация--documentation)
+- [Правовые заметки](#правовые-заметки--legal)
+
+---
+
+## Что это даёт / What it does
+
+Гарнитура «говорит» короткими подсказками. Их можно заменить на любой язык —
+меняется только текст в карте фраз, формат остаётся родным.
+
+| Событие / Event | Было (EN) | Стало (RU) |
+|---|---|---|
+| подключение донгла | Connected | **Подключено** |
+| потеря связи | Disconnected | **Отключено** |
+| низкий заряд | Low battery | **Мало заряда** |
+| выключение | Power off | **Выключение** |
+| смена режима | Bluetooth | **Блютус** |
+| включение | Power on | **Включение** |
+| сопряжение | Pairing | **Сопряжение** |
+| микрофон | Mic on / Mic off | **Микрофон включён / выключен** |
+| USB-режим | PC mode | **Режим ПК** |
+| самоконтроль | Monitoring on / off | **Мониторинг включён / выключен** |
+| пространственный звук | Spatial audio | **Объёмный звук** |
+| эквалайзер | Normal mode | **Обычный режим** |
+
+`ring` (мелодия), `koko` (тишина) и `vol_max` / `vol_min` (пики) — не голос,
+их не трогаем.
+
+---
+
+## Как это устроено / How it works
+
+```mermaid
+flowchart LR
+    A[.ufw package] --> B[UFW header + entry table<br/>ENC cipher, key 0xFFFF]
+    B --> C[flash.bin<br/>SFC cipher, chip key]
+    C --> D[JLFS: app.bin, tone/, cfg files]
+    D --> E[tone/*.msbc<br/>58-byte frames · 120 samples · 16 kHz]
+    E --> F[JieLi msbc decode/encode]
+    F --> G[TTS voice pack]
+    G --> H[recompute all CRC layers]
+    H --> A
+```
+
+- Контейнер `.ufw`: заголовок и таблица записей обфусцированы 16-битным LFSR-шифром
+  (`ENC`, ключ `0xFFFF`), `flash.bin` — позиционно-зависимым `SFC` с ключом чипа.
+- Внутри `flash.bin` — файловая система JLFS: `app.bin`, ресурсы и папка `tone`
+  с подсказками в формате mSBC (58 байт на кадр = 120 сэмплов = 7,5 мс при 16 кГц).
+- **Криптоподписи нет** — только CRC16 на каждом уровне, поэтому пересобранный
+  образ с пересчитанными CRC устройство принимает.
+
+Подробности: [docs/FORMAT.md](docs/FORMAT.md).
+
+---
+
+## Состав репозитория / Repository layout
+
+| Путь | Что это |
 |---|---|
-| `tools/jltech.py` | JieLi ciphers (ENC / SFC / CRC16 / chipkey) |
-| `tools/ufw.py` | UFW + JLFS parser, tone-directory editor, rebuilder |
-| `tools/extract.py` | pull files (or just the voice prompts) out of a `.ufw` |
-| `tools/build.py` | repack a `.ufw` with replaced / resized voice files |
-| `tools/voice_pack.py` | text map → TTS → mSBC → repacked `.ufw` |
-| `tools/previews.py` | decode voice prompts to WAV for listening |
-| `docs/FORMAT.md` | the format, layer by layer, with the evidence |
-| `docs/GUIDE.ru.md` | **полный гайд по-русски**: от установки Python до прошивки и отката |
-| `examples/voice_map_ru.json` | the Russian phrase set used here |
+| `tools/jltech.py` | шифры JieLi: ENC / SFC / CRC16 / chipkey |
+| `tools/ufw.py` | парсер и сборщик UFW + JLFS + папки `tone` |
+| `tools/extract.py` | распаковать `.ufw` (всё, только озвучку или только flash) |
+| `tools/build.py` | пересобрать `.ufw` с заменой/изменением размеров подсказок |
+| `tools/voice_pack.py` | текст → нейроголос → mSBC → готовый `.ufw` |
+| `tools/previews.py` | декодировать подсказки в WAV для прослушивания |
+| `docs/FORMAT.md` | разбор формата по слоям, с экспериментами |
+| `docs/GUIDE.ru.md` | **полный гайд по-русски**: от Python до прошивки и отката |
+| `examples/voice_map_ru.json` | карта русских фраз |
 
-## Quick start
+---
+
+## Быстрый старт / Quick start
 
 ```bash
-# 1. look inside your own firmware package
+# 1. распаковать свою официальную прошивку
 python tools/extract.py ATK-N9-Ultra-headset-EN-voice-20251029.ufw out/
 
-# 2. listen to the original prompts (needs msbc_decode.exe, see below)
+# 2. послушать оригинальные подсказки (нужен msbc_decode.exe, см. ниже)
 python tools/previews.py ATK-N9-Ultra-headset-EN-voice-20251029.ufw preview/ \
-    --decoder /path/to/msbc_decode.exe
+    --decoder C:/jltools/msbc_decode.exe
 
-# 3. build a translated pack
-pip install edge-tts
+# 3. собрать русский пакет
+pip install edge-tts numpy
 python tools/voice_pack.py \
     --base ATK-N9-Ultra-headset-EN-voice-20251029.ufw \
     --map examples/voice_map_ru.json \
-    --encoder /path/to/msbc_encode.exe \
+    --encoder C:/jltools/msbc_encode.exe \
     --out ATK-N9-Ultra-RU.ufw
 ```
 
-## Where to get the JieLi codec tools
+Скрипт сам синтезирует фразы, подгонит их под бюджет папки `tone`, закодирует
+родным кодеком, пересоберёт контейнер и проверит все CRC.
 
-`msbc_encode.exe` / `msbc_decode.exe` ship inside JieLi SDK config tools, e.g.
-in the public SDK mirror:
+> Кодеки `msbc_encode.exe` / `msbc_decode.exe` лежат в конфигурационных
+> инструментах JieLi SDK (публичное зеркало: `silanwireless/fw-AC63_BT_SDK`,
+> путь `cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone/`).
+> Здесь они не распространяются — это собственность JieLi.
 
-```
-cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone/
-```
+---
 
-(gitee mirror: `silanwireless/fw-AC63_BT_SDK`). They are **not** included here —
-they belong to JieLi. The same folder also contains `sbc_*`, `wtg_*` and
-`sintonecvt.exe`, which are useful if your device uses another tone format.
+## Прошивка / Flashing
 
-## Flashing
+1. Полностью закрыть ATK HUB (включая трей).
+2. Отключить донгл и USB-кабель; гарнитура включена, режим 2.4G.
+3. **5 быстрых нажатий** питания → индикатор фиолетовый.
+4. Подключить кабель USB → Type-C, нажать питание **1 раз**.
+5. `ATK-Firmware-Upgrade-Utility-*.exe` → **Open** → ваш `.ufw`.
+6. Проверить `Firmware PID` = `Device PID` (у N9 Ultra это `BBH881`), затем **Update**.
 
-1. Close ATK HUB completely (including the tray icon).
-2. Unplug the 2.4 GHz dongle and the USB cable; keep the headset on in 2.4 GHz mode.
-3. Press the power button **5 times quickly** → LED turns purple (update mode).
-4. Connect the headset with a USB-C data cable, press power **once**.
-5. Run `ATK-Firmware-Upgrade-Utility-1.4.43.exe`, **Open** your `.ufw`.
-   Check `Firmware PID` (e.g. `BBH881`) and that `Device PID` matches, then **Update**.
+Откат — прошить оригинальный `.ufw` тем же способом.
+Пошагово с картинками состояний: [docs/GUIDE.ru.md](docs/GUIDE.ru.md).
 
-Keep the original `.ufw` for rollback — reflash it the same way.
+---
 
-## How it works in one paragraph
+## Ограничения / Caveats
 
-The `.ufw` is a JieLi package: a header and entry table obfuscated with a 16-bit
-LFSR XOR cipher, and a `flash.bin` payload encrypted with a position-dependent
-stream cipher keyed by the chip key (which is stored inside the image, in
-`isd_config.ini`). Inside `flash.bin` there is a small filesystem with an
-`app.bin`, resources and a `tone/` directory holding the spoken prompts as
-JieLi-framed mSBC (58-byte blocks, 120 samples, 16 kHz). There is no signature —
-only CRC16 layers — so a repacked image with recomputed CRCs is accepted by the
-device. `docs/FORMAT.md` has the byte-level details.
+- Папка `tone` имеет **фиксированный общий размер** (124 112 байт на этой модели).
+  Длинные фразы компенсируются короткими; при переполнении скрипт равномерно
+  ускоряет речь — лучше сократить текст, чем ускорять.
+- Аббревиатуры TTS читает плохо: «вкл» → «включить». Пишите полные слова.
+- Подсказка «Режим ПК» может не звучать в USB-режиме — особенность прошивки,
+  правкой озвучки не лечится.
+- Прошивка донгла (`BBH871`) на язык не влияет: она нужна только для
+  выравнивания версий.
 
-## Caveats
+---
 
-* The `tone` directory has a **fixed total size** (124,112 bytes on this model).
-  Larger phrases must be compensated by shorter ones; `voice_pack.py` does that
-  automatically and time-compresses only if the total does not fit.
-* Some prompts are sounds, not speech (`ring` = melody, `koko` = silence,
-  `vol_max`/`vol_min` = beeps) — leave them alone.
-* The "PC mode" prompt may never be heard over USB audio: the announcement is
-  either not played or routed into the USB stream. Not fixable from the tone
-  files.
+## Документация / Documentation
 
-## License and legal notes
+- 📘 [docs/GUIDE.ru.md](docs/GUIDE.ru.md) — полный гайд по-русски (14 разделов,
+  таблица слотов, диагностика).
+- 🔬 [docs/FORMAT.md](docs/FORMAT.md) — формат по слоям: контейнер, шифры, JLFS,
+  папка `tone`, CRC, и что не сработало.
+- 🧩 [examples/voice_map_ru.json](examples/voice_map_ru.json) — карта фраз.
 
-Code and documentation: MIT (see `LICENSE`).
+---
 
-No vendor firmware, no ATK utility and no JieLi binaries are distributed here.
-You need your own copy of the official firmware for your own device. Modifying
-your own hardware is your responsibility; a failed flash can leave the device
-unusable until it is reflashed.
+## Правовые заметки / Legal
+
+Код и документация — **MIT** ([LICENSE](LICENSE)).
+
+Здесь **нет** прошивок ATK, утилиты обновления и бинарников JieLi: для работы нужны
+ваши собственные официальные файлы. Модификация собственного устройства — ваша
+ответственность; неудачная прошивка может сделать гарнитуру нерабочей до повторной
+прошивки.
+
+---
 
 ## Credits
 
-* JieLi UFW ciphers and CRC definitions: `jl-misctools` (MIT), as used by
-  [jieli-ble-badge-research](https://github.com/ElectronicCats/jieli-ble-badge-research)
-  and the FM-1 reverse-engineering scene.
-* Format research and tooling in this repo: built while translating an ATK
-  Neptune N9 Ultra.
+- Шифры и CRC JieLi — проект [`jl-misctools`](https://github.com/ElectronicCats/jieli-ble-badge-research) (MIT).
+- Разбор формата и инструменты — сделаны при переводе ATK Neptune N9 Ultra.
+- Голос — Microsoft Edge TTS (`ru-RU-SvetlanaNeural`).
