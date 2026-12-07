@@ -7,6 +7,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform Windows](https://img.shields.io/badge/platform-Windows-0078D6.svg)](#)
 [![Verified on hardware](https://img.shields.io/badge/verified-ATK%20N9%20Ultra%20%C2%B7%20JL701N-success)](#)
+[![Release](https://img.shields.io/github/v/release/redzonstyle/atk-n9-ultra-ru-voice?label=download)](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest)
+
+> ### ⬇️ [Скачать готовую прошивку / Download the ready-made firmware](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest)
+> `ATK-N9-Ultra-RU-voice.ufw` + архив превью всех фраз · SHA-256 в описании релиза
 
 **EN** — Tooling and field notes for unpacking, translating and repacking the voice
 prompts of a **JieLi JL701N** gaming headset. Verified on the ATK Neptune N9 Ultra:
@@ -111,12 +115,13 @@ flowchart LR
 | **Официальная прошивка гарнитуры** (`.ufw`) и **утилита обновления** | ATK: страница поддержки на [atk.store](https://www.atk.store), функция обновления в **ATK HUB**, либо документация ATK на Yuque — например [инструкция по смене языка озвучки N9](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). В пакете ATK обычно лежат: `.ufw` гарнитуры, `.ufw` донгла, `ATK-Firmware-Upgrade-Utility-*.exe` и README. |
 | **Кодеки JieLi** `msbc_encode.exe` / `msbc_decode.exe` | Публичное зеркало SDK на gitee: [silanwireless/fw-AC63_BT_SDK → `cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone/`](https://gitee.com/silanwireless/fw-AC63_BT_SDK/tree/master/cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone) |
 | **Полный тулчейн JieLi** (JLStudio, конфигураторы, кодеки) | Официальный пакетный менеджер JieLi: [pkgman.jieliapp.com/s/pkgmanoffline](http://pkgman.jieliapp.com/s/pkgmanoffline) |
-| **Готовая русская прошивка** | Здесь её нет: соберите сами из своей официальной `.ufw` — это 3 команды, см. «Быстрый старт». Так вы не нарушаете права ATK и точно получаете образ под свою модель. |
+| **Готовая русская прошивка** | Есть в [Releases](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest) — собрана из официальной EN-прошивки ATK. Если хотите собрать сами (под свою модель/версию) — см. «Быстрый старт». |
 
-**EN** — This repository ships **no firmware, no upgrade utility and no JieLi
-binaries**. Get the official `.ufw` + utility from ATK (support page, ATK HUB,
-or their Yuque docs), the mSBC codecs from a JieLi SDK mirror, and build the
-translated image yourself from your own firmware.
+**EN** — This repository ships **no official firmware, no upgrade utility and no
+JieLi binaries**. Get the official `.ufw` + utility from ATK (support page, ATK HUB,
+or their Yuque docs), the mSBC codecs from a JieLi SDK mirror, and either take the
+prebuilt Russian image from [Releases](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest)
+or build your own from your own firmware.
 
 ---
 
