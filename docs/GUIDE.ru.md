@@ -42,7 +42,7 @@
 
 | Что | Откуда |
 |---|---|
-| Официальная прошивка `.ufw` + утилита `ATK-Firmware-Upgrade-Utility-*.exe` | ATK: [atk.store](https://www.atk.store) (раздел поддержки), обновление прошивки в ATK HUB, либо документация ATK на Yuque — например [инструкция по смене языка озвучки N9](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). В архиве ATK обычно: `.ufw` гарнитуры, `.ufw` донгла, утилита, README. |
+| Официальная прошивка `.ufw` + утилита `ATK-Firmware-Upgrade-Utility-*.exe` | Портал загрузок ATK: **[desktop.vxe.com/download](https://desktop.vxe.com/download)** (→ `desktop.atkgear.com`). Также: [atk.store](https://www.atk.store) (поддержка), ATK HUB, документация ATK на Yuque — [инструкция по смене языка озвучки N9](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). **Утилита отдельно не скачивается — она лежит в том же архиве, что и `.ufw`.** В архиве ATK обычно: `.ufw` гарнитуры, `.ufw` донгла, утилита, README. |
 | Кодеки `msbc_encode.exe` / `msbc_decode.exe` | Зеркало SDK на gitee: [silanwireless/fw-AC63_BT_SDK](https://gitee.com/silanwireless/fw-AC63_BT_SDK/tree/master/cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone), папка `.../conf/source/tone/` |
 | Полный тулчейн JieLi (JLStudio, конфигураторы) | Пакетный менеджер JieLi: [pkgman.jieliapp.com/s/pkgmanoffline](http://pkgman.jieliapp.com/s/pkgmanoffline) |
 | Готовая русская прошивка | Не распространяется. Соберите сами из своей официальной `.ufw` (шаги 4–8) — так образ точно подойдёт вашей модели и не нарушает права ATK. |

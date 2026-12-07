@@ -32,6 +32,19 @@ output of `tools/extract.py`.
 
 ---
 
+## 0.1. Where to get the files
+
+Nothing proprietary is hosted in this repository. Get the official pieces here:
+
+| What | Where |
+|---|---|
+| Official `.ufw` + `ATK-Firmware-Upgrade-Utility-*.exe` | ATK download portal: **[desktop.vxe.com/download](https://desktop.vxe.com/download)** (redirects to `desktop.atkgear.com`). Also [atk.store](https://www.atk.store) support, ATK HUB, and ATK's Yuque docs — e.g. [the N9 voice-language guide](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). **The flasher is not a separate download — it comes inside the same archive as the `.ufw`.** |
+| JieLi `msbc_encode.exe` / `msbc_decode.exe` | SDK mirror on gitee: [silanwireless/fw-AC63_BT_SDK → `.../AC695X_config_tool/conf/source/tone/`](https://gitee.com/silanwireless/fw-AC63_BT_SDK/tree/master/cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone) |
+| Full JieLi toolchain (JLStudio, configurators) | JieLi package manager: [pkgman.jieliapp.com/s/pkgmanoffline](http://pkgman.jieliapp.com/s/pkgmanoffline) |
+| Prebuilt Russian image | [Releases](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest), or build your own (steps 4–8) |
+
+---
+
 ## 1. Keep the original
 
 Copy the official `.ufw` into a separate folder, e.g. `D:\fw\original\`.

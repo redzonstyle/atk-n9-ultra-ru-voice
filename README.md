@@ -112,7 +112,7 @@ flowchart LR
 
 | Что нужно | Где взять |
 |---|---|
-| **Официальная прошивка гарнитуры** (`.ufw`) и **утилита обновления** | ATK: страница поддержки на [atk.store](https://www.atk.store), функция обновления в **ATK HUB**, либо документация ATK на Yuque — например [инструкция по смене языка озвучки N9](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). В пакете ATK обычно лежат: `.ufw` гарнитуры, `.ufw` донгла, `ATK-Firmware-Upgrade-Utility-*.exe` и README. |
+| **Официальная прошивка гарнитуры** (`.ufw`) и **утилита обновления** | Портал загрузок ATK: **[desktop.vxe.com/download](https://desktop.vxe.com/download)** (→ `desktop.atkgear.com`). Плюс: страница поддержки [atk.store](https://www.atk.store), обновление прошивки в **ATK HUB**, документация ATK на Yuque — например [инструкция по смене языка озвучки N9](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). |
 | **Кодеки JieLi** `msbc_encode.exe` / `msbc_decode.exe` | Публичное зеркало SDK на gitee: [silanwireless/fw-AC63_BT_SDK → `cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone/`](https://gitee.com/silanwireless/fw-AC63_BT_SDK/tree/master/cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone) |
 | **Полный тулчейн JieLi** (JLStudio, конфигураторы, кодеки) | Официальный пакетный менеджер JieLi: [pkgman.jieliapp.com/s/pkgmanoffline](http://pkgman.jieliapp.com/s/pkgmanoffline) |
 | **Готовая русская прошивка** | Есть в [Releases](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest) — собрана из официальной EN-прошивки ATK. Если хотите собрать сами (под свою модель/версию) — см. «Быстрый старт». |
