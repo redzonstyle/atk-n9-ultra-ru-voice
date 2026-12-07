@@ -123,6 +123,23 @@ or their Yuque docs), the mSBC codecs from a JieLi SDK mirror, and either take t
 prebuilt Russian image from [Releases](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest)
 or build your own from your own firmware.
 
+### Прошивальщик / The flasher
+
+Утилита обновления **не hosted** в этом репозитории: это исполняемый файл
+ATK/JieLi, и exe со стороны антивирусы встречают настороженно. Он входит в
+официальный пакет ATK (рядом с `.ufw`) или скачивается через ATK HUB.
+
+Проверить, что у вас подлинный файл, можно по контрольной сумме:
+
+| Файл | Размер | SHA-256 |
+|---|---|---|
+| `ATK-Firmware-Upgrade-Utility-1.4.43.exe` | 6 940 056 Б | `5B7FDB52C158EE89F105198DCEF6669E02AC331C961958FE83DA17215064DAD3` |
+
+```powershell
+Get-FileHash .\ATK-Firmware-Upgrade-Utility-1.4.43.exe -Algorithm SHA256
+```
+
+
 ---
 
 ## Быстрый старт / Quick start
