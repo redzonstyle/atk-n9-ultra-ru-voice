@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.ufw
+*.msbc
+*.wav
+*.mp3
+*.exe
+out/
+preview*/
+tmp/
+.venv/

@@ -1,0 +1,19 @@
+{
+  "voice": "ru-RU-SvetlanaNeural",
+  "phrases": {
+    "bt_conn.msbc": "Подключено",
+    "bt_dconn.msbc": "Отключено",
+    "low_power.msbc": "Мало заряда",
+    "power_off.msbc": "Выключение",
+    "bt.msbc": "Блютус",
+    "launch.msbc": "Включение",
+    "pairing.msbc": "Сопряжение",
+    "mic_on.msbc": "Микрофон включён",
+    "mic_off.msbc": "Микрофон выключен",
+    "pc.msbc": "Режим ПК",
+    "m_backon.msbc": "Мониторинг включён",
+    "m_backoff.msbc": "Мониторинг выключен",
+    "spatial_he.msbc": "Объёмный звук",
+    "nor_mal.msbc": "Обычный режим"
+  }
+}
