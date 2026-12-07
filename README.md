@@ -9,8 +9,8 @@
 [![Verified on hardware](https://img.shields.io/badge/verified-ATK%20N9%20Ultra%20%C2%B7%20JL701N-success)](#)
 [![Release](https://img.shields.io/github/v/release/redzonstyle/atk-n9-ultra-ru-voice?label=download)](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest)
 
-> ### ⬇️ [Скачать готовую прошивку / Download the ready-made firmware](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest)
-> `ATK-N9-Ultra-RU-voice.ufw` + архив превью всех фраз · SHA-256 в описании релиза
+> ### ⬇️ [Скачать готовую прошивку и утилиту / Download firmware + flasher](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest)
+> `ATK-N9-Ultra-RU-voice.ufw` · `ATK-Firmware-Upgrade-Utility-1.4.43.exe` · архив превью всех фраз · SHA-256 в описании релиза
 
 **EN** — Tooling and field notes for unpacking, translating and repacking the voice
 prompts of a **JieLi JL701N** gaming headset. Verified on the ATK Neptune N9 Ultra:
@@ -113,6 +113,7 @@ flowchart LR
 | Что нужно | Где взять |
 |---|---|
 | **Официальная прошивка гарнитуры** (`.ufw`) и **утилита обновления** | Портал загрузок ATK: **[desktop.vxe.com/download](https://desktop.vxe.com/download)** (→ `desktop.atkgear.com`). Плюс: страница поддержки [atk.store](https://www.atk.store), обновление прошивки в **ATK HUB**, документация ATK на Yuque — например [инструкция по смене языка озвучки N9](https://www.yuque.com/yunyanyingraorenjian/atk/le80tymurmf7q6d6). |
+| **Утилита обновления (зеркало)** | [ATK-Firmware-Upgrade-Utility-1.4.43.exe](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/download/v1.0/ATK-Firmware-Upgrade-Utility-1.4.43.exe) — тот же файл из архива ATK, хеш ниже |
 | **Кодеки JieLi** `msbc_encode.exe` / `msbc_decode.exe` | Публичное зеркало SDK на gitee: [silanwireless/fw-AC63_BT_SDK → `cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone/`](https://gitee.com/silanwireless/fw-AC63_BT_SDK/tree/master/cpu/br23/tools/bluetooth/standard/AC695X_config_tool/conf/source/tone) |
 | **Полный тулчейн JieLi** (JLStudio, конфигураторы, кодеки) | Официальный пакетный менеджер JieLi: [pkgman.jieliapp.com/s/pkgmanoffline](http://pkgman.jieliapp.com/s/pkgmanoffline) |
 | **Готовая русская прошивка** | Есть в [Releases](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/latest) — собрана из официальной EN-прошивки ATK. Если хотите собрать сами (под свою модель/версию) — см. «Быстрый старт». |
@@ -125,11 +126,14 @@ or build your own from your own firmware.
 
 ### Прошивальщик / The flasher
 
-Утилита обновления **не hosted** в этом репозитории: это исполняемый файл
-ATK/JieLi, и exe со стороны антивирусы встречают настороженно. Он входит в
-официальный пакет ATK (рядом с `.ufw`) или скачивается через ATK HUB.
+**⬇️ [Скачать `ATK-Firmware-Upgrade-Utility-1.4.43.exe`](https://github.com/redzonstyle/atk-n9-ultra-ru-voice/releases/download/v1.0/ATK-Firmware-Upgrade-Utility-1.4.43.exe)** — зеркало в релизе (6,9 МБ).
 
-Проверить, что у вас подлинный файл, можно по контрольной сумме:
+Оригинал — на портале загрузок ATK: [desktop.vxe.com/download](https://desktop.vxe.com/download).
+Утилита всегда идёт **внутри архива с прошивкой**, отдельной страницы «скачать
+прошивальщик» у ATK нет.
+
+Это **официальный файл ATK**, он не наш; зеркало сделано для удобства. Перед
+запуском сверьте контрольную сумму:
 
 | Файл | Размер | SHA-256 |
 |---|---|---|
